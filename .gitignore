@@ -22,6 +22,11 @@ dist/
 # Maven
 target/
 dist/
+.dart_tool*
+.dart_tool/
+
+build*
+gp_thermoprinter.iml
 
 # JetBrains IDE
 .idea/
