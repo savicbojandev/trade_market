@@ -12,7 +12,8 @@ part of 'network_response.dart';
 T _$identity<T>(T value) => value;
 
 final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
+  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
+);
 
 /// @nodoc
 mixin _$NetworkResponse {
@@ -21,52 +22,47 @@ mixin _$NetworkResponse {
     required TResult Function(dynamic data) success,
     required TResult Function(String message) message,
     required TResult Function(TMError e) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(dynamic data)? success,
     TResult? Function(String message)? message,
     TResult? Function(TMError e)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(dynamic data)? success,
     TResult Function(String message)? message,
     TResult Function(TMError e)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(Ok value) success,
     required TResult Function(OkWithMessage value) message,
     required TResult Function(ERROR value) error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(Ok value)? success,
     TResult? Function(OkWithMessage value)? message,
     TResult? Function(ERROR value)? error,
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(Ok value)? success,
     TResult Function(OkWithMessage value)? message,
     TResult Function(ERROR value)? error,
     required TResult orElse(),
-  }) =>
-      throw _privateConstructorUsedError;
+  }) => throw _privateConstructorUsedError;
 }
 
 /// @nodoc
 abstract class $NetworkResponseCopyWith<$Res> {
   factory $NetworkResponseCopyWith(
-          NetworkResponse value, $Res Function(NetworkResponse) then) =
-      _$NetworkResponseCopyWithImpl<$Res, NetworkResponse>;
+    NetworkResponse value,
+    $Res Function(NetworkResponse) then,
+  ) = _$NetworkResponseCopyWithImpl<$Res, NetworkResponse>;
 }
 
 /// @nodoc
@@ -96,21 +92,21 @@ class __$$OkImplCopyWithImpl<$Res>
     extends _$NetworkResponseCopyWithImpl<$Res, _$OkImpl>
     implements _$$OkImplCopyWith<$Res> {
   __$$OkImplCopyWithImpl(_$OkImpl _value, $Res Function(_$OkImpl) _then)
-      : super(_value, _then);
+    : super(_value, _then);
 
   /// Create a copy of NetworkResponse
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? data = freezed,
-  }) {
-    return _then(_$OkImpl(
-      freezed == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as dynamic,
-    ));
+  $Res call({Object? data = freezed}) {
+    return _then(
+      _$OkImpl(
+        freezed == data
+            ? _value.data
+            : data // ignore: cast_nullable_to_non_nullable
+                as dynamic,
+      ),
+    );
   }
 }
 
@@ -231,8 +227,9 @@ abstract class Ok implements NetworkResponse {
 /// @nodoc
 abstract class _$$OkWithMessageImplCopyWith<$Res> {
   factory _$$OkWithMessageImplCopyWith(
-          _$OkWithMessageImpl value, $Res Function(_$OkWithMessageImpl) then) =
-      __$$OkWithMessageImplCopyWithImpl<$Res>;
+    _$OkWithMessageImpl value,
+    $Res Function(_$OkWithMessageImpl) then,
+  ) = __$$OkWithMessageImplCopyWithImpl<$Res>;
   @useResult
   $Res call({String message});
 }
@@ -242,22 +239,23 @@ class __$$OkWithMessageImplCopyWithImpl<$Res>
     extends _$NetworkResponseCopyWithImpl<$Res, _$OkWithMessageImpl>
     implements _$$OkWithMessageImplCopyWith<$Res> {
   __$$OkWithMessageImplCopyWithImpl(
-      _$OkWithMessageImpl _value, $Res Function(_$OkWithMessageImpl) _then)
-      : super(_value, _then);
+    _$OkWithMessageImpl _value,
+    $Res Function(_$OkWithMessageImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of NetworkResponse
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? message = null,
-  }) {
-    return _then(_$OkWithMessageImpl(
-      null == message
-          ? _value.message
-          : message // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
+  $Res call({Object? message = null}) {
+    return _then(
+      _$OkWithMessageImpl(
+        null == message
+            ? _value.message
+            : message // ignore: cast_nullable_to_non_nullable
+                as String,
+      ),
+    );
   }
 }
 
@@ -377,8 +375,9 @@ abstract class OkWithMessage implements NetworkResponse {
 /// @nodoc
 abstract class _$$ERRORImplCopyWith<$Res> {
   factory _$$ERRORImplCopyWith(
-          _$ERRORImpl value, $Res Function(_$ERRORImpl) then) =
-      __$$ERRORImplCopyWithImpl<$Res>;
+    _$ERRORImpl value,
+    $Res Function(_$ERRORImpl) then,
+  ) = __$$ERRORImplCopyWithImpl<$Res>;
   @useResult
   $Res call({TMError e});
 }
@@ -388,22 +387,23 @@ class __$$ERRORImplCopyWithImpl<$Res>
     extends _$NetworkResponseCopyWithImpl<$Res, _$ERRORImpl>
     implements _$$ERRORImplCopyWith<$Res> {
   __$$ERRORImplCopyWithImpl(
-      _$ERRORImpl _value, $Res Function(_$ERRORImpl) _then)
-      : super(_value, _then);
+    _$ERRORImpl _value,
+    $Res Function(_$ERRORImpl) _then,
+  ) : super(_value, _then);
 
   /// Create a copy of NetworkResponse
   /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? e = null,
-  }) {
-    return _then(_$ERRORImpl(
-      null == e
-          ? _value.e
-          : e // ignore: cast_nullable_to_non_nullable
-              as TMError,
-    ));
+  $Res call({Object? e = null}) {
+    return _then(
+      _$ERRORImpl(
+        null == e
+            ? _value.e
+            : e // ignore: cast_nullable_to_non_nullable
+                as TMError,
+      ),
+    );
   }
 }
 

@@ -9,7 +9,9 @@ class DataInitialState extends DataState {
 }
 
 class DataSuccessState extends DataState {
-  DataSuccessState();
+  DataSuccessState({required this.portfolio});
+
+  final PortfolioResponseModel portfolio;
 }
 
 class DataFailureState extends DataState {
