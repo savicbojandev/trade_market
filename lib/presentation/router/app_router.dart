@@ -15,18 +15,14 @@ abstract class AppRouter {
   }
 
   static MaterialPageRoute<void> _materialPageRoute(
-      Widget screenWidget,
-      RouteSettings settings,
-      ) =>
-      MaterialPageRoute<void>(
-        settings: settings,
-        fullscreenDialog: true,
-        builder: (_) => screenWidget,
-      );
+    Widget screenWidget,
+    RouteSettings settings,
+  ) => MaterialPageRoute<void>(
+    settings: settings,
+    fullscreenDialog: true,
+    builder: (_) => screenWidget,
+  );
 
-  static Route<void> _dashboardScreenRoute(
-      RouteSettings settings,
-      ) =>
+  static Route<void> _dashboardScreenRoute(RouteSettings settings) =>
       _materialPageRoute(const DashboardScreen(), settings);
-
 }

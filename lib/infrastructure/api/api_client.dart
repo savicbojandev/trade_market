@@ -14,10 +14,7 @@ class DioService {
     final dio = Dio(BaseOptions(baseUrl: InfrastructureConst.baseUrl));
     final authInterceptor = AuthInterceptor();
     final retryInterceptor = RetryInterceptor(dio);
-    dio.interceptors.addAll([
-      authInterceptor,
-      retryInterceptor,
-    ]);
+    dio.interceptors.addAll([authInterceptor, retryInterceptor]);
 
     if (kDebugMode) {
       dio.interceptors.insert(0, LoggingInterceptor());
@@ -83,9 +80,7 @@ class DioService {
   Options _createOptions(Map<String, String>? customHeaders) {
     final headers = {...InfrastructureConst.headers, ...?customHeaders};
 
-    return Options(
-      headers: headers,
-    );
+    return Options(headers: headers);
   }
 
   Future<NetworkResponse> _processResponse(Response response) async {
@@ -116,19 +111,14 @@ class DioService {
     } on DioException catch (dioError) {
       return NetworkResponse.error(_handleDioError(dioError));
     } on Exception catch (exception) {
-      return NetworkResponse.error(
-        TMError(message: exception.toString()),
-      );
+      return NetworkResponse.error(TMError(message: exception.toString()));
     }
   }
 
   TMError _handleDioError(DioException dioError) {
     switch (dioError.type) {
       case DioExceptionType.cancel:
-        return TMError(
-          message: "Request cancelled",
-          type: ErrorType.dioCancel,
-        );
+        return TMError(message: "Request cancelled", type: ErrorType.dioCancel);
       case DioExceptionType.connectionTimeout:
       case DioExceptionType.connectionError:
         return TMError(
@@ -143,18 +133,11 @@ class DioService {
       case DioExceptionType.badResponse:
         return _handleResponseError(dioError);
       case DioExceptionType.sendTimeout:
-        return TMError(
-          message: "Send timeout",
-          type: ErrorType.sendTimeout,
-        );
+        return TMError(message: "Send timeout", type: ErrorType.sendTimeout);
       case DioExceptionType.badCertificate:
-        return TMError(
-          message: "Bad certificate",
-        );
+        return TMError(message: "Bad certificate");
       case DioExceptionType.unknown:
-        return TMError(
-          message: "Unknown error",
-        );
+        return TMError(message: "Unknown error");
     }
   }
 
