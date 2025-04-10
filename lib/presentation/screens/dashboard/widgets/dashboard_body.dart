@@ -7,6 +7,13 @@ class DashboardBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BlocBuilder<DataCubit, DataState>(
-    builder: (context, state) => const Placeholder(),
+    builder:
+        (context, state) => Center(
+          child: Container(
+            width: 100,
+            height: 100,
+            color: state is DataSuccessState ? Colors.green : Colors.red,
+          ),
+        ),
   );
 }

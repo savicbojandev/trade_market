@@ -1,25 +1,25 @@
 import "dart:developer";
 
+import "package:multiple_result/multiple_result.dart";
 import "package:trade_market/infrastructure/api/api_client.dart";
+import "package:trade_market/infrastructure/models/td_error.dart";
 
 class DataRepository {
   DataRepository() : _apiClient = DioService.ppPublicApi();
 
   final DioService _apiClient;
 
-  Future<void> getData() async {
+  Future<Result<void, TMError>> getData() async {
     final response = await _apiClient.get("c/60b7-70a6-4ee3-bae8");
 
-    response.when(
+    return await response.when(
       success: (responseModel) {
         log("responseModel: $responseModel");
+
+        return Result.success(responseModel);
       },
-      message: (message) {
-        print("message: $message");
-      },
-      error: (error) {
-        print("error: ${error.message}");
-      },
+      message: (message) => Error(TMError(message: message)),
+      error: (error) => Error(TMError(message: error.message)),
     );
   }
 }

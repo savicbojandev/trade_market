@@ -7,3 +7,11 @@ abstract class DataState {
 class DataInitialState extends DataState {
   DataInitialState();
 }
+
+class DataSuccessState extends DataState {
+  DataSuccessState();
+}
+
+class DataFailureState extends DataState {
+  DataFailureState();
+}

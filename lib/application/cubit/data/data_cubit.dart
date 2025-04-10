@@ -10,7 +10,16 @@ class DataCubit extends Cubit<DataState> {
 
   final DataRepository dataRepository;
 
-  void getData() {
-    dataRepository.getData();
+  Future<void> getData() async {
+    final response = await dataRepository.getData();
+
+    response.when(
+      (success) {
+        emit(DataSuccessState());
+      },
+      (error) {
+        emit(DataFailureState());
+      },
+    );
   }
 }
