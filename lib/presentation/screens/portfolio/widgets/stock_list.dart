@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import "package:flutter/material.dart";
 
 class StockList extends StatelessWidget {
   const StockList({super.key});
@@ -41,80 +41,57 @@ class StockList extends StatelessWidget {
       separatorBuilder: (_, __) => const Divider(height: 30),
       itemBuilder: (context, index) {
         final stock = stocks[index];
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+
+        return Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            // PRVI RED
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: Text(
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
                     stock["symbol"]!,
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       fontSize: 22,
                     ),
                   ),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      stock["price"]!,
-                      style: const TextStyle(fontSize: 22),
-                    ),
-                  ),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      stock["amount"]!,
-                      style: const TextStyle(fontSize: 22),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 4),
-
-            // DRUGI RED
-            Row(
-              children: [
-                Expanded(
-                  flex: 2,
-                  child: Text(
+                  Text(
                     stock["company"]!,
                     style: const TextStyle(fontSize: 16, color: Colors.black),
                     overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                Expanded(
-                  flex: 2,
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
+                ],
+              ),
+            ),
+            Row(
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(stock["price"]!, style: const TextStyle(fontSize: 22)),
+                    Text(
                       stock["change"]!,
                       style: const TextStyle(fontSize: 16, color: Colors.grey),
                     ),
-                  ),
+                  ],
                 ),
-                const Expanded(
-                  flex: 2,
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: Text(
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      stock["amount"]!,
+                      style: const TextStyle(fontSize: 22),
+                    ),
+                    const Text(
                       "Mark value",
                       style: TextStyle(fontSize: 16, color: Colors.grey),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
-            const SizedBox(height: 10),
           ],
         );
       },
