@@ -1,9 +1,9 @@
 import "dart:async";
 import "package:flutter/material.dart";
 import "package:flutter_bloc/flutter_bloc.dart";
-import "package:trade_market/application/cubit/data/data_cubit.dart";
+import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/application/service_locator.dart";
-import "package:trade_market/domain/repos/data/data_repository.dart";
+import "package:trade_market/domain/repos/portfolio/portfolio_repository.dart";
 import "package:trade_market/presentation/router/app_router.dart";
 import "package:trade_market/presentation/screens/portfolio/portfolio_screen.dart";
 
@@ -20,11 +20,13 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dataRepository = getIt<DataRepository>();
+    final dataRepository = getIt<PortfolioRepository>();
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => DataCubit(dataRepository: dataRepository)),
+        BlocProvider(
+          create: (_) => PortfolioCubit(dataRepository: dataRepository),
+        ),
       ],
       child: const MaterialApp(
         onGenerateRoute: AppRouter.generateRootRoutes,
