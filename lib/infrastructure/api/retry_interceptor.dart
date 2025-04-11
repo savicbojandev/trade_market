@@ -12,8 +12,9 @@ class RetryInterceptor extends Interceptor {
     ErrorInterceptorHandler handler,
   ) async {
     final requestOptions = err.requestOptions;
-    final shouldRetry = requestOptions
-            .extra[InfrastructureConst.retryRequestExtraKey] as bool? ??
+    final shouldRetry =
+        requestOptions.extra[InfrastructureConst.retryRequestExtraKey]
+            as bool? ??
         false;
     requestOptions.extra.remove(InfrastructureConst.retryRequestExtraKey);
 

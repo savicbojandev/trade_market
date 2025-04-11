@@ -11,5 +11,5 @@ enum ErrorType {
   internalServerError,
   sendTimeout,
   unknown,
-  noCache;
+  noCache,
 }

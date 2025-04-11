@@ -24,10 +24,8 @@ enum ResponseStatusCode {
 
   final int code;
 
-  static ResponseStatusCode? fromCode(int code) =>
-      ResponseStatusCode.values.firstWhereOrNull(
-        (element) => element.code == code,
-      );
+  static ResponseStatusCode? fromCode(int code) => ResponseStatusCode.values
+      .firstWhereOrNull((element) => element.code == code);
 }
 
 extension ResponseCodeTDErrorExtension on ResponseStatusCode? {
