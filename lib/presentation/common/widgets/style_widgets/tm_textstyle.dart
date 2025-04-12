@@ -1,5 +1,5 @@
 import "package:flutter/material.dart";
-import "package:trade_market/presentation/common/theme/lf_theme.dart";
+import "package:trade_market/presentation/common/theme/tm_theme.dart";
 
 enum TMTextStyle {
   px42(fontSize: 42),

@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:trade_market/presentation/common/theme/tm_theme.dart";
 import "package:trade_market/presentation/common/widgets/style_widgets/tm_text.dart";
 import "package:trade_market/presentation/common/widgets/style_widgets/tm_textstyle.dart";
 
@@ -10,7 +11,7 @@ class BalanceCard extends StatelessWidget {
     width: double.infinity,
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: Colors.grey[200],
+      color: TMTheme.itemColor,
       borderRadius: BorderRadius.circular(20),
     ),
     child: const Column(
@@ -44,7 +45,7 @@ class BalanceCard extends StatelessWidget {
                 child: TMText(
                   "12.42",
                   style: TMTextStyle.px22,
-                  color: Color(0xFF1C7430),
+                  color: TMTheme.forestGreen,
                 ),
               ),
             ),
@@ -55,7 +56,7 @@ class BalanceCard extends StatelessWidget {
                 child: TMText(
                   "1131,52%",
                   style: TMTextStyle.px22,
-                  color: Color(0xFF1C7430),
+                  color: TMTheme.forestGreen,
                 ),
               ),
             ),

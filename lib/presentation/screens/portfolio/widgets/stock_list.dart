@@ -1,4 +1,5 @@
 import "package:flutter/material.dart";
+import "package:trade_market/presentation/screens/portfolio/widgets/stock_item.dart";
 
 class StockList extends StatelessWidget {
   const StockList({super.key});
@@ -42,57 +43,12 @@ class StockList extends StatelessWidget {
       itemBuilder: (context, index) {
         final stock = stocks[index];
 
-        return Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    stock["symbol"]!,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 22,
-                    ),
-                  ),
-                  Text(
-                    stock["company"]!,
-                    style: const TextStyle(fontSize: 16, color: Colors.black),
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
-              ),
-            ),
-            Row(
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(stock["price"]!, style: const TextStyle(fontSize: 22)),
-                    Text(
-                      stock["change"]!,
-                      style: const TextStyle(fontSize: 16, color: Colors.grey),
-                    ),
-                  ],
-                ),
-                const SizedBox(width: 8),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      stock["amount"]!,
-                      style: const TextStyle(fontSize: 22),
-                    ),
-                    const Text(
-                      "Mark value",
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+        return StockItem(
+          symbol: stock["symbol"]!,
+          company: stock["company"]!,
+          price: stock["price"]!,
+          change: stock["change"]!,
+          amount: stock["amount"]!,
         );
       },
     );

@@ -4,7 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/application/service_locator.dart";
 import "package:trade_market/domain/repos/portfolio/portfolio_repository.dart";
-import "package:trade_market/presentation/common/theme/lf_theme.dart";
+import "package:trade_market/presentation/common/theme/tm_theme.dart";
 import "package:trade_market/presentation/router/app_router.dart";
 import "package:trade_market/presentation/screens/portfolio/portfolio_screen.dart";
 
