@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:trade_market/presentation/common/widgets/style_widgets/tm_text.dart";
+import "package:trade_market/presentation/common/widgets/style_widgets/tm_textstyle.dart";
 import "package:trade_market/presentation/screens/portfolio/widgets/balance_card.dart";
 import "package:trade_market/presentation/screens/portfolio/widgets/filter_button.dart";
 import "package:trade_market/presentation/screens/portfolio/widgets/stock_list.dart";
@@ -13,16 +15,13 @@ class PortfolioBody extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
+          const TMText(
             "Portfolio",
-            style: TextStyle(
-              fontSize: 35,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-            ),
+            style: TMTextStyle.px36,
+            fontWeight: FontWeight.bold,
           ),
           const SizedBox(height: 24),
-          const Center(child: BalanceCard()),
+          const BalanceCard(),
           const SizedBox(height: 20),
           FilterButton(onTap: () {}),
           const SizedBox(height: 20),

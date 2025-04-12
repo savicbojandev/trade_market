@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:trade_market/presentation/common/widgets/style_widgets/tm_text.dart";
+import "package:trade_market/presentation/common/widgets/style_widgets/tm_textstyle.dart";
 
 class BalanceCard extends StatelessWidget {
   const BalanceCard({super.key});
@@ -6,7 +8,6 @@ class BalanceCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     width: double.infinity,
-    height: 200,
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: Colors.grey[200],
@@ -16,35 +17,49 @@ class BalanceCard extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          "Balance",
-          textAlign: TextAlign.start,
-          style: TextStyle(fontSize: 27, fontWeight: FontWeight.w600),
-        ),
+        TMText("Balance", style: TMTextStyle.px26, fontWeight: FontWeight.w600),
         SizedBox(height: 12),
-        Text(
-          "€ 32,432.54",
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 48, fontWeight: FontWeight.w600),
-        ),
-        SizedBox(height: 12),
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                text: "€ 10.332.55",
-                style: TextStyle(fontSize: 22, color: Color(0xFF1C7430)),
-              ),
-              TextSpan(
-                text: " | ",
-                style: TextStyle(fontSize: 22, color: Colors.black),
-              ),
-              TextSpan(
-                text: "31,52%",
-                style: TextStyle(fontSize: 22, color: Color(0xFF1C7430)),
-              ),
-            ],
+        Align(
+          alignment: Alignment.centerRight,
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: Alignment.centerLeft,
+            child: TMText(
+              "4124120",
+              style: TMTextStyle.px42, // intentionally large
+              fontWeight: FontWeight.w600,
+              maxLines: 1,
+            ),
           ),
+        ),
+
+        SizedBox(height: 12),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: TMText(
+                  "12.42",
+                  style: TMTextStyle.px22,
+                  color: Color(0xFF1C7430),
+                ),
+              ),
+            ),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerRight,
+                child: TMText(
+                  "1131,52%",
+                  style: TMTextStyle.px22,
+                  color: Color(0xFF1C7430),
+                ),
+              ),
+            ),
+          ],
         ),
       ],
     ),
