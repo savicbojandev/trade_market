@@ -12,21 +12,26 @@ class PortfolioRepositoryImplementation extends PortfolioRepository {
 
   @override
   Future<Result<PortfolioResponseModel, TMError>> getPortfolio() async {
-    final response = await _apiClient.get(DomainConst.getData);
+    try {
+      final response = await _apiClient.get(DomainConst.getData);
 
-    return await response.when(
-      success: (responseModel) {
-        try {
-          print("responseModel: $responseModel");
-          final portfolioModel = PortfolioResponseModel.fromJson(responseModel);
+      return await response.when(
+        success: (responseModel) {
+          try {
+            final portfolioModel = PortfolioResponseModel.fromJson(
+              responseModel,
+            );
 
-          return Result.success(portfolioModel);
-        } catch (err) {
-          return Error(TMError(message: "Parsing error"));
-        }
-      },
-      message: (message) => Error(TMError(message: message)),
-      error: (error) => Error(TMError(message: error.message)),
-    );
+            return Result.success(portfolioModel);
+          } catch (err) {
+            return Error(TMError(message: "Parsing error"));
+          }
+        },
+        message: (message) => Error(TMError(message: message)),
+        error: (error) => Error(TMError(message: error.message)),
+      );
+    } catch (err) {
+      return Error(TMError(message: err.toString()));
+    }
   }
 }
