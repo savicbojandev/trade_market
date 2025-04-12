@@ -21,12 +21,13 @@ class App extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dataRepository = getIt<PortfolioRepository>();
+    final portfolioRepository = getIt<PortfolioRepository>();
 
     return MultiBlocProvider(
       providers: [
         BlocProvider(
-          create: (_) => PortfolioCubit(dataRepository: dataRepository),
+          create:
+              (_) => PortfolioCubit(portfolioRepository: portfolioRepository),
         ),
       ],
       child: MaterialApp(

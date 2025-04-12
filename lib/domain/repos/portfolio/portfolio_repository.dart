@@ -4,4 +4,8 @@ import "package:trade_market/infrastructure/models/td_error.dart";
 
 abstract class PortfolioRepository {
   Future<Result<PortfolioResponseModel, TMError>> getPortfolio();
+
+  Stream<PortfolioResponseModel> get loadPortfolio;
+
+  Future<void> close();
 }
