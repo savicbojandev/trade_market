@@ -17,6 +17,7 @@ class PortfolioRepositoryImplementation extends PortfolioRepository {
     return await response.when(
       success: (responseModel) {
         try {
+          print("responseModel: $responseModel");
           final portfolioModel = PortfolioResponseModel.fromJson(responseModel);
 
           return Result.success(portfolioModel);
