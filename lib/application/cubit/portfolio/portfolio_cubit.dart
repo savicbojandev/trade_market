@@ -22,7 +22,7 @@ class PortfolioCubit extends Cubit<PortfolioState> {
         emit(PortfolioSuccessState(portfolio: portfolio));
       },
       (error) {
-        emit(PortfolioFailureState());
+        emit(PortfolioFailureState(portfolio: state.portfolio));
       },
     );
   }

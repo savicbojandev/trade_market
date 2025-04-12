@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/presentation/screens/portfolio/widgets/portfolio_body.dart";
 
 class PortfolioScreen extends StatelessWidget {
@@ -7,5 +9,16 @@ class PortfolioScreen extends StatelessWidget {
   const PortfolioScreen({super.key});
 
   @override
-  Widget build(BuildContext context) => const Scaffold(body: PortfolioBody());
+  Widget build(BuildContext context) => Scaffold(
+    body: BlocBuilder<PortfolioCubit, PortfolioState>(
+      builder:
+          (context, state) => Stack(
+            children: [
+              const PortfolioBody(),
+              if (state is PortfolioLoadingState)
+                const Center(child: CircularProgressIndicator()),
+            ],
+          ),
+    ),
+  );
 }

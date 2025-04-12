@@ -1,19 +1,19 @@
 part of "portfolio_cubit.dart";
 
 abstract class PortfolioState {
-  PortfolioState();
+  PortfolioState({this.portfolio});
+
+  final PortfolioResponseModel? portfolio;
 }
 
 class PortfolioLoadingState extends PortfolioState {
-  PortfolioLoadingState();
+  PortfolioLoadingState({super.portfolio});
 }
 
 class PortfolioSuccessState extends PortfolioState {
-  PortfolioSuccessState({required this.portfolio});
-
-  final PortfolioResponseModel portfolio;
+  PortfolioSuccessState({required super.portfolio});
 }
 
 class PortfolioFailureState extends PortfolioState {
-  PortfolioFailureState();
+  PortfolioFailureState({required super.portfolio});
 }

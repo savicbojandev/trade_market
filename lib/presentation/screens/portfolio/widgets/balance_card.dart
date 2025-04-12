@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/presentation/common/theme/tm_theme.dart";
 import "package:trade_market/presentation/common/widgets/style_widgets/tm_text.dart";
 import "package:trade_market/presentation/common/widgets/style_widgets/tm_textstyle.dart";
@@ -14,55 +16,64 @@ class BalanceCard extends StatelessWidget {
       color: TMTheme.itemColor,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: const Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TMText("Balance", style: TMTextStyle.px26, fontWeight: FontWeight.w600),
-        SizedBox(height: 12),
-        Align(
-          alignment: Alignment.centerRight,
-          child: FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: TMText(
-              "4124120",
-              style: TMTextStyle.px42, // intentionally large
-              fontWeight: FontWeight.w600,
-              maxLines: 1,
-            ),
-          ),
-        ),
+    child: BlocBuilder<PortfolioCubit, PortfolioState>(
+      builder: (context, state) {
+        final balance = state.portfolio?.portfolio.balance;
 
-        SizedBox(height: 12),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Flexible(
+            const TMText(
+              "Balance",
+              style: TMTextStyle.px26,
+              fontWeight: FontWeight.w600,
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerRight,
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: TMText(
-                  "12.42",
-                  style: TMTextStyle.px22,
-                  color: TMTheme.forestGreen,
+                  balance?.netValue.toString() ?? "0.00",
+                  style: TMTextStyle.px42, // intentionally large
+                  fontWeight: FontWeight.w600,
+                  maxLines: 1,
                 ),
               ),
             ),
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: Alignment.centerRight,
-                child: TMText(
-                  "1131,52%",
-                  style: TMTextStyle.px22,
-                  color: TMTheme.forestGreen,
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: TMText(
+                      balance?.pnl.toString() ?? "0.00",
+                      style: TMTextStyle.px22,
+                      color: TMTheme.forestGreen,
+                    ),
+                  ),
                 ),
-              ),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: TMText(
+                      "${balance?.pnlPercentage ?? 0.00}%",
+                      style: TMTextStyle.px22,
+                      color: TMTheme.forestGreen,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ],
-        ),
-      ],
+        );
+      },
     ),
   );
 }
