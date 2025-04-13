@@ -22,7 +22,7 @@ class PortfolioRepositoryImplementation extends PortfolioRepository {
   Stream<PortfolioResponseModel> get loadPortfolio => _portfolioUpdated.stream;
 
   Future<void> _listenToPortfolio() async {
-    Timer.periodic(const Duration(seconds: 100), (_) async {
+    Timer.periodic(const Duration(seconds: 10), (_) async {
       final response = await getPortfolio();
 
       response.when(_portfolioUpdated.add, (error) {

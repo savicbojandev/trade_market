@@ -1,4 +1,6 @@
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
+import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/presentation/common/theme/tm_theme.dart";
 
 class FilterButton extends StatelessWidget {
@@ -14,9 +16,12 @@ class FilterButton extends StatelessWidget {
       color: TMTheme.itemColor,
       borderRadius: BorderRadius.circular(20),
     ),
-    child: const TextField(
-      style: TextStyle(fontSize: 16, height: 1.2, color: TMTheme.black),
-      decoration: InputDecoration(
+    child: TextField(
+      style: const TextStyle(fontSize: 16, height: 1.2, color: TMTheme.black),
+      onChanged: (value) {
+        context.read<PortfolioCubit>().searchPositions(value);
+      },
+      decoration: const InputDecoration(
         hintText: "Search by name...",
         hintStyle: TextStyle(fontSize: 16, color: TMTheme.grey),
         prefixIcon: Padding(
@@ -29,14 +34,5 @@ class FilterButton extends StatelessWidget {
         border: InputBorder.none,
       ),
     ),
-
-    // const Row(
-    //   mainAxisAlignment: MainAxisAlignment.start,
-    //   children: [
-    //
-    //     SizedBox(width: 10),
-    //     Text("Filter by name or currency", style: TextStyle(fontSize: 20)),
-    //   ],
-    // ),
   );
 }

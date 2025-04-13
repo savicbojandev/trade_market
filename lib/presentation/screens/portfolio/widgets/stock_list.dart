@@ -10,7 +10,7 @@ class StockList extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocBuilder<PortfolioCubit, PortfolioState>(
         builder: (context, state) {
-          final positions = state.portfolio?.portfolio.positions ?? [];
+          final positions = state.searchedPortfolio?.portfolio.positions ?? [];
 
           return ListView.separated(
             itemCount: positions.length,
