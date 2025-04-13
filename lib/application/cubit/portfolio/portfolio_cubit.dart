@@ -1,9 +1,9 @@
 import "dart:async";
 
 import "package:flutter_bloc/flutter_bloc.dart";
+import "package:trade_market/domain/adapters/random_adapter.dart";
 import "package:trade_market/domain/models/portfolio_response_model.dart";
 import "package:trade_market/domain/repos/portfolio/portfolio_repository.dart";
-import "package:trade_market/infrastructure/adapters/random_adapter.dart";
 import "package:trade_market/infrastructure/models/td_error.dart";
 
 part "portfolio_state.dart";
