@@ -41,7 +41,7 @@ class PortfolioModel {
       _mapPositions((position) => position.changePnlPercentageValue());
 
   /// Recalculates the balance based on current positions
-  PortfolioModel changeBalanceValue() {
+  PortfolioModel changeBalanceValues() {
     final totalPnl = _sumBy((p) => p.pnl);
     final totalCost = _sumBy((p) => p.cost);
     final netValue = _sumBy((p) => p.marketValue);
