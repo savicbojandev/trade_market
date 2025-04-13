@@ -32,6 +32,8 @@ class MobileRandomAdapter implements RandomAdapter {
 
     updatedPortfolio = updatedPortfolio.changePnlPercentageValue();
 
+    updatedPortfolio = updatedPortfolio.changeBalanceValue();
+
     return portfolio.copyWith(portfolio: updatedPortfolio);
   }
 }

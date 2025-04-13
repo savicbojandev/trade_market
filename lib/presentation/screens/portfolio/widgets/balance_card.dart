@@ -36,7 +36,7 @@ class BalanceCard extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: TMText(
-                  balance?.netValue.toString() ?? "0.00",
+                  balance?.netValue.toStringAsFixed(2) ?? "0.00",
                   style: TMTextStyle.px42,
                   fontWeight: FontWeight.w600,
                 ),
@@ -51,7 +51,7 @@ class BalanceCard extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: TMText(
-                      balance?.pnl.toString() ?? "0.00",
+                      balance?.pnl.toStringAsFixed(2) ?? "0.00",
                       style: TMTextStyle.px22,
                       color: TMTheme.forestGreen,
                     ),
@@ -62,7 +62,7 @@ class BalanceCard extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerRight,
                     child: TMText(
-                      "${balance?.pnlPercentage ?? 0.00}%",
+                      "${balance?.pnlPercentage.toStringAsFixed(2) ?? 0.00}%",
                       style: TMTextStyle.px22,
                       color: TMTheme.forestGreen,
                     ),
