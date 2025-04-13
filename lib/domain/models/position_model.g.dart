@@ -11,7 +11,7 @@ PositionModel _$PositionModelFromJson(Map<String, dynamic> json) =>
       quantity: (json['quantity'] as num).toDouble(),
       averagePrice: (json['averagePrice'] as num).toDouble(),
       cost: (json['cost'] as num).toDouble(),
-      marketValue: (json['marketValue'] as num).toInt(),
+      marketValue: (json['marketValue'] as num).toDouble(),
       instrument: InstrumentModel.fromJson(
         json['instrument'] as Map<String, dynamic>,
       ),

@@ -23,6 +23,9 @@ class InstrumentModel {
 
   Map<String, dynamic> toJson() => _$InstrumentModelToJson(this);
 
+  InstrumentModel changeLastTradingPrice(double changeValue) =>
+      copyWith(lastTradedPrice: lastTradedPrice * changeValue);
+
   InstrumentModel copyWith({
     String? ticker,
     String? name,

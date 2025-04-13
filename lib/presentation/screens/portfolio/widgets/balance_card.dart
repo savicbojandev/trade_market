@@ -37,9 +37,8 @@ class BalanceCard extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: TMText(
                   balance?.netValue.toString() ?? "0.00",
-                  style: TMTextStyle.px42, // intentionally large
+                  style: TMTextStyle.px42,
                   fontWeight: FontWeight.w600,
-                  maxLines: 1,
                 ),
               ),
             ),

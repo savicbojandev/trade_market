@@ -19,7 +19,7 @@ class PositionModel {
   final double averagePrice;
   final double cost;
   final InstrumentModel instrument;
-  final int marketValue;
+  final double marketValue;
   final double pnl;
   final double pnlPercentage;
 
@@ -28,12 +28,26 @@ class PositionModel {
 
   Map<String, dynamic> toJson() => _$PositionModelToJson(this);
 
+  PositionModel changeLastTradingPrice(double changeValue) =>
+      copyWith(instrument: instrument.changeLastTradingPrice(changeValue));
+
+  PositionModel changeMarketValue() =>
+      copyWith(marketValue: quantity * instrument.lastTradedPrice);
+
+  PositionModel changePnlValue() =>
+      copyWith(pnl: double.parse((marketValue - cost).toStringAsFixed(2)));
+
+  PositionModel changePnlPercentageValue() => copyWith(
+    pnlPercentage:
+        cost == 0 ? 0 : double.parse(((pnl * 100) / cost).toStringAsFixed(2)),
+  );
+
   PositionModel copyWith({
     double? quantity,
     double? averagePrice,
     double? cost,
     InstrumentModel? instrument,
-    int? marketValue,
+    double? marketValue,
     double? pnl,
     double? pnlPercentage,
   }) => PositionModel(

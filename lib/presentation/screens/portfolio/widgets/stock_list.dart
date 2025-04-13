@@ -21,9 +21,12 @@ class StockList extends StatelessWidget {
               return StockItem(
                 symbol: position.instrument.ticker,
                 company: position.instrument.name,
-                price: position.instrument.lastTradedPrice.toString(),
+                price: position.instrument.lastTradedPrice.toStringAsFixed(2),
                 change: position.instrument.currency,
-                amount: position.marketValue.toString(),
+                amount: position.marketValue.toStringAsFixed(2),
+                quantity: position.quantity,
+                pnl: position.pnl,
+                pnlPercentage: position.pnlPercentage,
               );
             },
           );

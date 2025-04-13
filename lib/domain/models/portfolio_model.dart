@@ -16,9 +16,31 @@ class PortfolioModel {
 
   Map<String, dynamic> toJson() => _$PortfolioModelToJson(this);
 
-  PortfolioModel copyWith({BalanceModel? balance, List<PositionModel>? positions}) =>
-      PortfolioModel(
-        balance: balance ?? this.balance,
-        positions: positions ?? this.positions,
-      );
+  PortfolioModel changeLastTradingPrice(double changeValue) => copyWith(
+    positions:
+        positions
+            .map((position) => position.changeLastTradingPrice(changeValue))
+            .toList(),
+  );
+
+  PortfolioModel changeMarketValue() => copyWith(
+    positions:
+        positions.map((position) => position.changeMarketValue()).toList(),
+  );
+
+  PortfolioModel changePnlValue() => copyWith(
+    positions: positions.map((position) => position.changePnlValue()).toList(),
+  );
+
+  PortfolioModel changePnlPercentageValue() => copyWith(
+    positions: positions.map((position) => position.changePnlPercentageValue()).toList(),
+  );
+
+  PortfolioModel copyWith({
+    BalanceModel? balance,
+    List<PositionModel>? positions,
+  }) => PortfolioModel(
+    balance: balance ?? this.balance,
+    positions: positions ?? this.positions,
+  );
 }

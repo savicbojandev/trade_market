@@ -4,6 +4,7 @@ import "package:flutter_bloc/flutter_bloc.dart";
 import "package:trade_market/application/cubit/portfolio/portfolio_cubit.dart";
 import "package:trade_market/application/service_locator.dart";
 import "package:trade_market/domain/repos/portfolio/portfolio_repository.dart";
+import "package:trade_market/infrastructure/adapters/random_adapter.dart";
 import "package:trade_market/presentation/common/theme/tm_theme.dart";
 import "package:trade_market/presentation/router/app_router.dart";
 import "package:trade_market/presentation/screens/portfolio/portfolio_screen.dart";
@@ -22,12 +23,16 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final portfolioRepository = getIt<PortfolioRepository>();
+    final randomAdapter = getIt<RandomAdapter>();
 
     return MultiBlocProvider(
       providers: [
         BlocProvider(
           create:
-              (_) => PortfolioCubit(portfolioRepository: portfolioRepository),
+              (_) => PortfolioCubit(
+                portfolioRepository: portfolioRepository,
+                randomAdapter: randomAdapter,
+              ),
         ),
       ],
       child: MaterialApp(
