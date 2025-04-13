@@ -24,9 +24,7 @@ class PortfolioCubit extends Cubit<PortfolioState> {
     _portfolioSubscription = portfolioRepository.loadPortfolio.listen((
       portfolio,
     ) {
-      final updatedPortfolio = randomAdapter.updateInstrumentsInPortfolio(
-        portfolio,
-      );
+      final updatedPortfolio = randomAdapter.updatePortfolio(portfolio);
 
       emit(PortfolioSuccessState(portfolio: updatedPortfolio));
     });

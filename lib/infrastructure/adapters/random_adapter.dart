@@ -3,7 +3,7 @@ import "dart:math";
 import "package:trade_market/domain/models/portfolio_response_model.dart";
 
 abstract class RandomAdapter {
-  PortfolioResponseModel updateInstrumentsInPortfolio(
+  PortfolioResponseModel updatePortfolio(
     PortfolioResponseModel portfolio,
   );
 }
@@ -18,7 +18,7 @@ class MobileRandomAdapter implements RandomAdapter {
   }
 
   @override
-  PortfolioResponseModel updateInstrumentsInPortfolio(
+  PortfolioResponseModel updatePortfolio(
     PortfolioResponseModel portfolio,
   ) {
     final changeValue = changeLastTradedPrice();
