@@ -10,9 +10,11 @@ class StockList extends StatelessWidget {
   Widget build(BuildContext context) =>
       BlocBuilder<PortfolioCubit, PortfolioState>(
         builder: (context, state) {
-          final positions = state.searchedPortfolio?.portfolio.positions ?? [];
+          final positions =
+              state.searchedPortfolio?.portfolio.positions ?? [];
 
           return ListView.separated(
+            physics: const AlwaysScrollableScrollPhysics(),
             itemCount: positions.length,
             separatorBuilder: (_, __) => const Divider(height: 30),
             itemBuilder: (context, index) {
@@ -22,7 +24,7 @@ class StockList extends StatelessWidget {
                 symbol: position.instrument.ticker,
                 company: position.instrument.name,
                 price: position.instrument.lastTradedPrice.toStringAsFixed(2),
-                change: position.instrument.currency,
+                change: position.instrument.currency, // ostavljeno po tvom UI
                 amount: position.marketValue.toStringAsFixed(2),
                 quantity: position.quantity,
                 pnl: position.pnl,

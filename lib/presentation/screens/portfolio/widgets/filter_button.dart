@@ -10,29 +10,30 @@ class FilterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: TMTheme.itemColor,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: TextField(
-      style: const TextStyle(fontSize: 16, height: 1.2, color: TMTheme.black),
-      onChanged: (value) {
-        context.read<PortfolioCubit>().searchPositions(value);
-      },
-      decoration: const InputDecoration(
-        hintText: "Search by name...",
-        hintStyle: TextStyle(fontSize: 16, color: TMTheme.grey),
-        prefixIcon: Padding(
-          padding: EdgeInsets.only(right: 8),
-          child: Icon(Icons.search, size: 20, color: TMTheme.black),
+        width: double.infinity,
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: TMTheme.itemColor,
+          borderRadius: BorderRadius.circular(20),
         ),
-        prefixIconConstraints: BoxConstraints(minHeight: 0, minWidth: 0),
-        isDense: true,
-        contentPadding: EdgeInsets.zero,
-        border: InputBorder.none,
-      ),
-    ),
-  );
+        child: TextField(
+          style:
+              const TextStyle(fontSize: 16, height: 1.2, color: TMTheme.black),
+          onChanged: (value) {
+            context.read<PortfolioCubit>().searchPositions(value);
+          },
+          decoration: const InputDecoration(
+            hintText: "Search by ticker or company name...",
+            hintStyle: TextStyle(fontSize: 16, color: TMTheme.grey),
+            prefixIcon: Padding(
+              padding: EdgeInsets.only(right: 8),
+              child: Icon(Icons.search, size: 20, color: TMTheme.black),
+            ),
+            prefixIconConstraints: BoxConstraints(minHeight: 0, minWidth: 0),
+            isDense: true,
+            contentPadding: EdgeInsets.zero,
+            border: InputBorder.none,
+          ),
+        ),
+      );
 }

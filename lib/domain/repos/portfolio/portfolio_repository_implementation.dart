@@ -10,24 +10,33 @@ import "package:trade_market/infrastructure/models/td_error.dart";
 
 class PortfolioRepositoryImplementation extends PortfolioRepository {
   PortfolioRepositoryImplementation() : _apiClient = DioService.ppPublicApi() {
-    _listenToPortfolio();
+    _startPolling();
   }
 
   final DioService _apiClient;
 
-  final StreamController<PortfolioResponseModel> _portfolioUpdated =
+  final _portfolioUpdated =
       StreamController<PortfolioResponseModel>.broadcast();
+
+  Timer? _pollTimer;
 
   @override
   Stream<PortfolioResponseModel> get loadPortfolio => _portfolioUpdated.stream;
 
-  Future<void> _listenToPortfolio() async {
-    Timer.periodic(const Duration(seconds: 100), (_) async {
+  void _startPolling() {
+    // Bezbedno pokretanje (ako postoji stari timer, ugasi ga)
+    _pollTimer?.cancel();
+    _pollTimer = Timer.periodic(const Duration(seconds: 100), (_) async {
       final response = await getPortfolio();
-
-      response.when(_portfolioUpdated.add, (error) {
-        log("Error: ${error.message}");
-      });
+      response.when(
+        (data) {
+          // Bezbedan add: ako je zatvoreno, ne radi ništa
+          if (!_portfolioUpdated.isClosed) {
+            _portfolioUpdated.add(data);
+          }
+        },
+        (error) => log("Portfolio poll error: ${error.message}"),
+      );
     });
   }
 
@@ -37,27 +46,30 @@ class PortfolioRepositoryImplementation extends PortfolioRepository {
       final response = await _apiClient.get(DomainConst.getData);
 
       return await response.when(
-        success: (responseModel) {
+        success: (json) {
           try {
-            final portfolioModel = PortfolioResponseModel.fromJson(
-              responseModel,
-            );
-
-            return Result.success(portfolioModel);
-          } catch (err) {
-            return Error(TMError(message: "Parsing error"));
+            final portfolio = PortfolioResponseModel.fromJson(json);
+            return Success(portfolio); // multiple_result
+          } catch (e) {
+            return Error(TMError(message: "Parsing error: $e"));
           }
         },
         message: (message) => Error(TMError(message: message)),
-        error: (error) => Error(TMError(message: error.message)),
+        error: (err) => Error(TMError(message: err.message)),
       );
-    } catch (err) {
-      return Error(TMError(message: err.toString()));
+    } catch (e) {
+      return Error(TMError(message: e.toString()));
     }
   }
 
   @override
-  Future<void> close() async {
-    await _portfolioUpdated.close();
+  void close() {
+    // Ugasi timer i zatvori stream
+    _pollTimer?.cancel();
+    _pollTimer = null;
+    // Ako je već zatvoren, ignore
+    if (!_portfolioUpdated.isClosed) {
+      _portfolioUpdated.close();
+    }
   }
 }

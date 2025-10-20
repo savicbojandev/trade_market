@@ -1,0 +1,36 @@
+{
+  "@@locale": "sr",
+
+  "appTitle": "Trade Market",
+
+  "home_title": "Početna",
+  "nav_portfolio": "Portfolio",
+  "nav_markets": "Tržišta",
+  "nav_orders": "Nalozi",
+  "nav_settings": "Podešavanja",
+
+  "action_buy": "Kupi",
+  "action_sell": "Prodaj",
+  "action_cancel": "Otkaži",
+  "action_refresh": "Osveži",
+  "action_try_again": "Pokušaj ponovo",
+
+  "login_title": "Prijava",
+  "login_email": "Email",
+  "login_password": "Lozinka",
+  "login_submit": "Nastavi",
+
+  "error_generic": "Nešto je pošlo naopako",
+  "error_network": "Greška mreže. Pokušaj ponovo.",
+  "error_with_message": "Nešto je pošlo naopako:\n{message}",
+
+  "pnl_today": "Današnji PnL: {value}",
+  "positions_count": "{count, plural, =0{Nema pozicija} one{# pozicija} other{# pozicija}}",
+
+  "portfolio_title": "Portfolio",
+  "no_positions_title": "Nema pronađenih pozicija",
+
+  "you_have_qty": "Imaš: {qty}",
+  "market_value": "Vrednost na tržištu",
+  "balance_title": "Stanje"
+}

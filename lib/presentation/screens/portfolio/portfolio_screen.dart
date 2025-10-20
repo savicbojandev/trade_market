@@ -10,15 +10,19 @@ class PortfolioScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    body: BlocBuilder<PortfolioCubit, PortfolioState>(
-      builder:
-          (context, state) => Stack(
+        body: BlocBuilder<PortfolioCubit, PortfolioState>(
+          builder: (context, state) => Stack(
             children: [
               const PortfolioBody(),
-              if (state is PortfolioLoadingState)
+              if (state is PortfolioLoadingState) ...[
+                ModalBarrier(
+                  dismissible: false,
+                  color: Colors.black.withValues(alpha: .05),
+                ),
                 const Center(child: CircularProgressIndicator()),
+              ],
             ],
           ),
-    ),
-  );
+        ),
+      );
 }
